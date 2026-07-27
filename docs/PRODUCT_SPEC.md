@@ -88,6 +88,6 @@
 ### 4.4 開發與交付契約
 
 - macOS 權限相關 live App 必須使用固定的 `MultiCopyPaste Local Development 2026` 身分簽章，並以 `/Applications/MultiCopyPaste.app` 作為唯一標準測試安裝位置。
-- 使用者可見功能、修正或重要維運行為變更必須同步所有版本來源、產品與任務文件。
+- 使用者可見功能、修正或重要維運行為變更必須在建置前先同步所有版本來源、產品與任務文件，並通過 `npm run check:version`；版本號不得在建置後補改。
 - 建置、啟動、簽章與跨 App live 貼上是不同驗證層級，不得以其中一項代替其他項。
 - 完整規則、必要命令與 live 測試清單以 [`DEVELOPMENT_RULES.md`](DEVELOPMENT_RULES.md) 為準。

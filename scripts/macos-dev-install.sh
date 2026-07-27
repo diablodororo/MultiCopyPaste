@@ -12,6 +12,7 @@ cd "$(dirname "$0")/.."
 IDENTITY="${APPLE_SIGNING_IDENTITY:-MultiCopyPaste Local Development 2026}"
 APP=src-tauri/target/release/bundle/macos/MultiCopyPaste.app
 
+npm run check:version
 npx tauri build --bundles app
 codesign --force --deep -s "$IDENTITY" "$APP"
 codesign --verify --strict "$APP"
