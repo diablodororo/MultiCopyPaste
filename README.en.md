@@ -81,6 +81,8 @@ If "Windows protected your PC" appears on first run, click "More info → Run an
 
 ## 🛠️ Development & Build
 
+See [`docs/DEVELOPMENT_RULES.md`](docs/DEVELOPMENT_RULES.md) for the authoritative state, data fidelity, stable macOS signing, version synchronization, verification, and Git rules.
+
 ### Prerequisites
 - Node.js (>= 18)
 - Rust (>= 1.77)

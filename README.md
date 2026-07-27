@@ -81,6 +81,8 @@ xattr -cr /Applications/MultiCopyPaste.app
 
 ## 🛠️ 開發與建置
 
+完整的狀態、資料保真、macOS 固定簽章、版本同步、驗證與 Git 規則請見 [`docs/DEVELOPMENT_RULES.md`](docs/DEVELOPMENT_RULES.md)。
+
 ### 前置需求
 - Node.js (>= 18)
 - Rust (>= 1.77)

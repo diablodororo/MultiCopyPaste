@@ -70,16 +70,24 @@
 ### 4.2 macOS 靜默封裝流程 (.dmg)
 - 採用靜默命令列進行 DMG 映像檔建立，避免產生視窗或干擾系統操作：
   ```bash
+  APP_VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
   npm run build && npx tauri build
-  rm -f src-tauri/target/release/bundle/dmg/MultiCopyPaste_0.0.5_aarch64.dmg
+  rm -f "src-tauri/target/release/bundle/dmg/MultiCopyPaste_${APP_VERSION}_aarch64.dmg"
   mkdir -p src-tauri/target/release/bundle/dmg
-  hdiutil create -volname MultiCopyPaste -srcfolder src-tauri/target/release/bundle/macos/MultiCopyPaste.app -ov -format UDZO src-tauri/target/release/bundle/dmg/MultiCopyPaste_0.0.5_aarch64.dmg
+  hdiutil create -volname MultiCopyPaste -srcfolder src-tauri/target/release/bundle/macos/MultiCopyPaste.app -ov -format UDZO "src-tauri/target/release/bundle/dmg/MultiCopyPaste_${APP_VERSION}_aarch64.dmg"
   ```
 
 ### 4.3 跨平台自動化 CI/CD (GitHub Actions)
 - 專案內建 `.github/workflows/build-and-release.yml` 跨平台發布工作流。
-- **觸發條件**：推送 `v*` 標籤（如 `git push origin v0.0.5`）或透過手動 `workflow_dispatch` 觸發。
+- **觸發條件**：推送 `v*` 標籤（如 `git push origin v0.0.11`）或透過手動 `workflow_dispatch` 觸發。
 - **雙平台矩陣建置 (Matrix Build)**：
   - `macos-latest`：自動構建 macOS `.app` 與 `.dmg` 安裝包。
   - `windows-latest`：自動構建 Windows `.exe` (`NSIS setup` 安裝程式) 與 `.msi` 安裝包。
 - **發布聚合**：雲端建置完成後，會自動將 macOS 與 Windows 雙平台的完整安裝檔附著上傳至該版本的 GitHub Release 頁面中，供不同系統的使用者直接下載安裝。
+
+### 4.4 開發與交付契約
+
+- macOS 權限相關 live App 必須使用固定的 `MultiCopyPaste Local Development 2026` 身分簽章，並以 `/Applications/MultiCopyPaste.app` 作為唯一標準測試安裝位置。
+- 使用者可見功能、修正或重要維運行為變更必須同步所有版本來源、產品與任務文件。
+- 建置、啟動、簽章與跨 App live 貼上是不同驗證層級，不得以其中一項代替其他項。
+- 完整規則、必要命令與 live 測試清單以 [`DEVELOPMENT_RULES.md`](DEVELOPMENT_RULES.md) 為準。

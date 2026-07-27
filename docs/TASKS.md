@@ -66,6 +66,13 @@
 - [x] **開發期固定簽章流程**：新增 `scripts/macos-dev-install.sh`——預設使用獨立的 `MultiCopyPaste Local Development 2026` 本機開發憑證簽章並部署至 `/Applications`，不共用 sideBot 或其他 App 的簽章身分；「輔助使用」授權可跨重建持續有效，終結每次重建都要重新授權的循環。
 - [x] **Windows 維持原行為**：非 macOS 平台沿用一般視窗 + 失焦隱藏（`tauri-nspanel` 為 macOS 專屬依賴，以 cfg 隔離）。
 
+### Phase 11：快速面板一致性與固定簽章交付 (`v0.0.11`)
+
+- [x] **快速面板即時一致性**：補強事件與主動校正競態防護，避免主視窗或自動清空後仍顯示舊佇列。
+- [x] **快速面板清空操作**：新增可直接清除佇列與 history 的「清空」按鈕，空佇列時停用。
+- [x] **MultiCopyPaste 專用固定簽章**：建立獨立本機程式碼簽署身分，開發安裝不再共用 sideBot 憑證或回退至 ad-hoc 簽章。
+- [x] **版本與專案規則文件化**：同步 `v0.0.11` 全部版本來源，新增 `AGENTS.md` 與 `docs/DEVELOPMENT_RULES.md`，明確規範狀態、資料保真、建置、權限、驗證、文件與 Git 契約。
+
 ---
 
 ## 2. 進行中與近期規劃待辦 (Active & Upcoming Tasks)
