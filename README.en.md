@@ -30,7 +30,8 @@ In daily data entry, spreadsheet transfers, or form filling, we often repeatedly
 - 🛡️ **Native OS Stability**：
   - **macOS**：Uses Apple native CoreGraphics `CGEvent` and lock-free queues for 100% thread safety without crashes.
   - **Windows**：Injects standard virtual key `VK_V` (`Key::V`) with `Control` for 100% compatibility across Win32, Office, WPF, Electron, and terminals.
-- 🌟 **Native Menu Bar Popover**：Click the menu bar (macOS) / tray (Windows) icon — either button — and the quick-settings popover floats out instantly without stealing focus from your current app; clicking anywhere else dismisses it. Adjust sequence length and repeat cycles with sliders, browse the copied queue inline (with the `NEXT` badge; click any item to make it the next paste target), 📌 pin the panel to keep it always on top, or use the Open Main Window / Quit buttons at the bottom.
+- 🌟 **Native Menu Bar Popover**：Click the menu bar (macOS) / tray (Windows) icon — either button — and the quick-settings popover floats out instantly without stealing focus from your current app; clicking anywhere else dismisses it. Adjust sequence length and repeat cycles with sliders, browse the copied queue inline (with the `NEXT` badge; click any item to make it the next paste target), clear the queue directly, 📌 pin the panel to keep it always on top, or use the Open Main Window / Quit buttons at the bottom.
+- 🔁 **Consistent Main Window & Popover State**：The popover receives live events and actively reconciles with the Rust core state, so reopening it cannot leave already-cleared stale queue items visible.
 - 🎨 **Sleek Modern UI**：Dark theme with glassmorphism styling, live cycle previews, and a glowing `NEXT` indicator badge.
 
 ---
@@ -48,6 +49,7 @@ In daily data entry, spreadsheet transfers, or form filling, we often repeatedly
 | **Quick Settings Popover (sliders + queue preview)** | Click the menu bar / tray icon (either button); click again or click outside to dismiss |
 | **Pin the Popover (always on top)** | 📌 button in the popover header; outside clicks no longer dismiss it |
 | **Jump to a Paste Target** | Click any queue item in the popover or the main window |
+| **Clear the Paste Queue** | Click "Clear" beside the popover queue title or "Clear All" in the main window |
 | **Reset Index** | Click "Reset to Top" button in the UI |
 | **Open Main Window / Quit** | Buttons at the bottom of the popover |
 

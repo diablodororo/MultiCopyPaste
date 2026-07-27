@@ -1,0 +1,15 @@
+{
+  "implementationSummary": "快速設定面板保留 sequence-updated 即時訂閱，新增 focus、visibilitychange 與每 500ms 可見期間 reconciliation；以 request id 與 event generation 阻止舊快照覆寫新事件。同步更新產品規格與 TASKS，未改動 Rust AppState、剪貼資料、貼上流程、快捷鍵或 NSPanel 行為。",
+  "ui": {
+    "required": true
+  },
+  "artifactLinks": {
+    "context": ".agent-delivery/context/MCP-011.md",
+    "spec": ".agent-delivery/artifacts/MCP-011-spec.md",
+    "plan": ".agent-delivery/artifacts/MCP-011-plan.md",
+    "uiGate": ".agent-delivery/artifacts/MCP-011-ui-gate.json",
+    "verification": ".agent-delivery/artifacts/MCP-011-verification.json",
+    "regressionEvidence": ".agent-delivery/artifacts/MCP-011-regression.json",
+    "review": ".agent-delivery/artifacts/MCP-011-review.json"
+  }
+}

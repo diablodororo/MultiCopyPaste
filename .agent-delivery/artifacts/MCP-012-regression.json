@@ -1,0 +1,14 @@
+{
+  "cardId": "MCP-012",
+  "status": "passed",
+  "checkedCallSites": [
+    "QuickPanel handleClear invokes clear_sequence and applies its full returned state",
+    "QuickPanel clear button is disabled exactly when items is empty",
+    "App main-window clear path remains unchanged",
+    "Rust clear_sequence still broadcasts sequence-updated",
+    "Rust clear_all still clears history and items and resets current_index and current_loop",
+    "Chinese and English clearAll labels remain available"
+  ],
+  "recommendations": [],
+  "nextActions": []
+}

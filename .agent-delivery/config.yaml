@@ -1,0 +1,49 @@
+schemaVersion: 1
+
+paths:
+  board: .agent-delivery/board.json
+  cards: .agent-delivery/cards
+  epics: .agent-delivery/epics.json
+  context: .agent-delivery/context
+  artifacts: .agent-delivery/artifacts
+
+governance:
+  approvalMode: human
+  allowedBranchPrefixes: ["feature/", "fix/", "chore/"]
+  protectedBranches: ["main", "master", "release/*"]
+
+commands:
+  baseline: []
+  verify: []
+  regression: []
+
+wip:
+  implementing:
+    limit: 1
+    mode: enforce
+  verify:
+    limit: 2
+    mode: warn
+
+gates:
+  riskProfiles:
+    low:
+      ready: ["context", "spec", "plan"]
+      implementing: ["branchPolicy"]
+      verify: ["implementationSummary", "baselineEvidence"]
+      done: ["verificationReport", "reviewApproved", "regressionEvidence"]
+    medium:
+      ready: ["context", "spec", "plan"]
+      implementing: ["branchPolicy"]
+      verify: ["implementationSummary", "baselineEvidence"]
+      done: ["verificationReport", "reviewApproved", "regressionEvidence"]
+    high:
+      ready: ["context", "spec", "plan", "approval"]
+      implementing: ["branchPolicy", "approval"]
+      verify: ["implementationSummary", "baselineEvidence"]
+      done: ["verificationReport", "reviewApproved", "regressionEvidence", "approval"]
+    critical:
+      ready: ["context", "spec", "plan", "approval"]
+      implementing: ["branchPolicy", "approval"]
+      verify: ["implementationSummary", "baselineEvidence"]
+      done: ["verificationReport", "reviewApproved", "regressionEvidence", "approval"]

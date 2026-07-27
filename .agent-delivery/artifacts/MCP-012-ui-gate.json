@@ -1,0 +1,40 @@
+{
+  "cardId": "MCP-012",
+  "status": "passed",
+  "sharedLocal": {
+    "status": "documented",
+    "components": [
+      "shared: src-tauri/src/state.rs clear_all",
+      "shared: src-tauri/src/lib.rs clear_sequence",
+      "local: src/QuickPanel.tsx clear button and returned-state application",
+      "local: src/index.css compact button layout"
+    ]
+  },
+  "states": {
+    "loading": "passed",
+    "empty": "passed",
+    "error": "passed",
+    "success": "passed"
+  },
+  "stateEvidence": {
+    "loading": "清空沿用既有非阻塞 command 模式，不新增會卡住面板的 loading overlay。",
+    "empty": "items.length === 0 時按鈕 disabled，既有空佇列畫面保留。",
+    "error": "command rejection 保留原畫面並記錄 Failed to clear sequence。",
+    "success": "clear_sequence 回傳的完整空狀態直接交給 applyState，主視窗由既有 sequence-updated 同步。"
+  },
+  "accessibility": {
+    "status": "passed",
+    "evidence": "按鈕具 title、aria-label、文字、圖示、focus-visible 與 disabled 狀態。"
+  },
+  "callSiteRegression": {
+    "status": "passed",
+    "checkedCallSites": [
+      "src/QuickPanel.tsx handleClear and quick-clear button",
+      "src/App.tsx existing handleClear",
+      "src-tauri/src/lib.rs clear_sequence emitter",
+      "src-tauri/src/state.rs clear_all state reset"
+    ]
+  },
+  "recommendations": [],
+  "nextActions": []
+}

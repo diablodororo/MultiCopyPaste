@@ -1,0 +1,45 @@
+{
+  "cardId": "MCP-011",
+  "status": "passed",
+  "sharedLocal": {
+    "status": "documented",
+    "components": [
+      "shared: src-tauri/src/state.rs AppState",
+      "shared: src-tauri/src/lib.rs get_sequence_state and sequence-updated emitters",
+      "shared: src-tauri/src/clipboard.rs copy and paste emitters",
+      "local: src/App.tsx main-window display snapshot",
+      "local: src/QuickPanel.tsx quick-panel display snapshot and reconciliation"
+    ]
+  },
+  "states": {
+    "loading": "passed",
+    "empty": "passed",
+    "error": "passed",
+    "success": "passed"
+  },
+  "stateEvidence": {
+    "loading": "首次快照在事件訂閱完成後取得；預設空快照不阻塞面板操作。",
+    "empty": "applyState 以後端完整 items 覆寫 local items，items=[] 會走既有 quick-queue-empty 分支，不保留舊項目。",
+    "error": "快照失敗只記錄 Failed to reconcile quick panel state，保留最後可用狀態並由下一週期重試。",
+    "success": "事件及 reconciliation 都共用 applyState，同步 target_length、repeat_count、current_index、items。"
+  },
+  "refresh": {
+    "status": "passed",
+    "evidence": "sequence-updated 提供即時更新；focus、visibilitychange 與 500ms 可見期間 reconciliation 補回漏接事件。"
+  },
+  "accessibility": {
+    "status": "passed",
+    "evidence": "既有 slider、button、aria-pressed、Escape 與鍵盤行為未改動。"
+  },
+  "callSiteRegression": {
+    "status": "passed",
+    "checkedCallSites": [
+      "src/QuickPanel.tsx initial snapshot, sequence-updated, focus, visibilitychange, interval and cleanup",
+      "src/App.tsx clear_sequence command response and sequence-updated listener",
+      "src-tauri/src/lib.rs all sequence mutation emitters",
+      "src-tauri/src/clipboard.rs record_copy and trigger_paste emitters"
+    ]
+  },
+  "recommendations": [],
+  "nextActions": []
+}

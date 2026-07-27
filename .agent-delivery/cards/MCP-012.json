@@ -1,0 +1,82 @@
+{
+  "id": "MCP-012",
+  "type": "task",
+  "title": "快速設定面板新增清空佇列按鈕",
+  "status": "done",
+  "risk": "low",
+  "dependsOn": [],
+  "artifactLinks": {
+    "context": ".agent-delivery/context/MCP-012.md",
+    "spec": ".agent-delivery/artifacts/MCP-012-spec.md",
+    "plan": ".agent-delivery/artifacts/MCP-012-plan.md",
+    "uiGate": ".agent-delivery/artifacts/MCP-012-ui-gate.json",
+    "verification": ".agent-delivery/artifacts/MCP-012-verification.json",
+    "regressionEvidence": ".agent-delivery/artifacts/MCP-012-regression.json",
+    "review": ".agent-delivery/artifacts/MCP-012-review.json"
+  },
+  "comments": [],
+  "history": [
+    {
+      "at": "2026-07-27T05:08:02.563Z",
+      "action": "created",
+      "actor": "cli"
+    },
+    {
+      "at": "2026-07-27T05:08:48.114Z",
+      "action": "updated",
+      "actor": "cli",
+      "fields": [
+        "branch",
+        "artifactLinks"
+      ]
+    },
+    {
+      "at": "2026-07-27T05:08:48.313Z",
+      "action": "moved",
+      "actor": "cli",
+      "from": "backlog",
+      "to": "ready",
+      "warnings": []
+    },
+    {
+      "at": "2026-07-27T05:08:55.017Z",
+      "action": "moved",
+      "actor": "cli",
+      "from": "ready",
+      "to": "implementing",
+      "warnings": []
+    },
+    {
+      "at": "2026-07-27T05:10:34.774Z",
+      "action": "updated",
+      "actor": "cli",
+      "fields": [
+        "implementationSummary",
+        "ui",
+        "artifactLinks"
+      ]
+    },
+    {
+      "at": "2026-07-27T05:10:34.994Z",
+      "action": "moved",
+      "actor": "cli",
+      "from": "implementing",
+      "to": "verify",
+      "warnings": []
+    },
+    {
+      "at": "2026-07-27T05:10:41.716Z",
+      "action": "moved",
+      "actor": "cli",
+      "from": "verify",
+      "to": "done",
+      "warnings": []
+    }
+  ],
+  "revision": 6,
+  "branch": "fix/quick-panel-state-sync",
+  "implementationSummary": "快速設定面板佇列標題列新增清空按鈕，直接呼叫既有 clear_sequence 並套用完整回傳狀態；空佇列時停用，具中英文文字、垃圾桶圖示、title、aria-label、focus-visible 與 disabled 樣式。產品規格與 TASKS 已同步，Rust state 與 IPC 契約未修改。",
+  "ui": {
+    "required": true
+  }
+}

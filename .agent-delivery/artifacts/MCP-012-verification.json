@@ -1,0 +1,91 @@
+{
+  "cardId": "MCP-012",
+  "status": "passed",
+  "startedAt": "2026-07-27T05:07:00Z",
+  "completedAt": "2026-07-27T05:09:42Z",
+  "commands": [
+    {
+      "phase": "baseline",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T05:07:00Z",
+      "completedAt": "2026-07-27T05:07:02Z"
+    },
+    {
+      "phase": "baseline",
+      "command": "npm run lint",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T05:07:00Z",
+      "completedAt": "2026-07-27T05:07:02Z"
+    },
+    {
+      "phase": "baseline",
+      "command": "cargo test",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T05:07:00Z",
+      "completedAt": "2026-07-27T05:07:02Z"
+    },
+    {
+      "phase": "verify",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T05:09:00Z",
+      "completedAt": "2026-07-27T05:09:02Z"
+    },
+    {
+      "phase": "verify",
+      "command": "npm run lint",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T05:09:00Z",
+      "completedAt": "2026-07-27T05:09:02Z"
+    },
+    {
+      "phase": "verify",
+      "command": "cargo test",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T05:09:00Z",
+      "completedAt": "2026-07-27T05:09:02Z"
+    },
+    {
+      "phase": "verify",
+      "command": "cargo check",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T05:09:00Z",
+      "completedAt": "2026-07-27T05:09:02Z"
+    },
+    {
+      "phase": "regression",
+      "command": "git diff --check",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T05:09:02Z",
+      "completedAt": "2026-07-27T05:09:02Z"
+    },
+    {
+      "phase": "regression",
+      "command": "rg clear_sequence and quick-clear call sites",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T05:09:42Z",
+      "completedAt": "2026-07-27T05:09:42Z"
+    }
+  ],
+  "manualEvidence": [
+    "QuickPanel clear handler uses the same clear_sequence command as App.tsx and applies the returned SequenceState.",
+    "The compact header layout preserves the 320px panel contract without changing queue item dimensions."
+  ],
+  "residualRisks": [
+    "依使用者既有指示，實機小視窗點擊與雙視窗同步驗收由使用者自行執行。",
+    "既存 tauri-nspanel deprecated 與 unexpected cfg warnings 未變更。"
+  ],
+  "notRunReasons": [],
+  "recommendations": [],
+  "nextActions": []
+}

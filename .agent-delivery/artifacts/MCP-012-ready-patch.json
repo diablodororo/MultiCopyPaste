@@ -1,0 +1,8 @@
+{
+  "branch": "fix/quick-panel-state-sync",
+  "artifactLinks": {
+    "context": ".agent-delivery/context/MCP-012.md",
+    "spec": ".agent-delivery/artifacts/MCP-012-spec.md",
+    "plan": ".agent-delivery/artifacts/MCP-012-plan.md"
+  }
+}

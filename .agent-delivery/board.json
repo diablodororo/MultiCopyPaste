@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "revision": 10,
+  "columns": {
+    "backlog": [],
+    "blocked": [],
+    "ready": [],
+    "implementing": [],
+    "verify": [],
+    "done": [
+      "MCP-011",
+      "MCP-012"
+    ]
+  }
+}

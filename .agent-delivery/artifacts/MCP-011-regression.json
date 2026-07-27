@@ -1,0 +1,16 @@
+{
+  "cardId": "MCP-011",
+  "status": "passed",
+  "checkedCallSites": [
+    "src/QuickPanel.tsx initial snapshot is requested only after the sequence-updated subscription is established",
+    "src/QuickPanel.tsx event callback invalidates older reconciliation requests before applying payload",
+    "src/QuickPanel.tsx focus and visibility restore trigger immediate reconciliation",
+    "src/QuickPanel.tsx interval and listener cleanup stop after unmount",
+    "src/App.tsx clear_sequence still applies the returned authoritative state",
+    "src-tauri/src/lib.rs set_target_length, set_repeat_count, reset_sequence_index, set_sequence_index, update_sequence_items, clear_sequence, delete_sequence_item and update_sequence_item still emit sequence-updated",
+    "src-tauri/src/clipboard.rs record_copy and trigger_paste still emit sequence-updated",
+    "src-tauri/src/state.rs queue, repeat, clear, data-fidelity and index invariants pass all 11 tests"
+  ],
+  "recommendations": [],
+  "nextActions": []
+}

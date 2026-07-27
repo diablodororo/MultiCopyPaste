@@ -1,0 +1,17 @@
+{
+  "cardId": "MCP-011",
+  "status": "approved",
+  "findings": [],
+  "evidence": [
+    "Diff is limited to QuickPanel reconciliation, product specification, task log and agent-delivery governance artifacts.",
+    "Rust AppState, SequenceState schema, clipboard fidelity, paste order, repeat semantics, shortcuts and NSPanel behavior are unchanged.",
+    "npm build and lint pass; cargo test passes 11 tests; cargo check and app-only Tauri bundle pass.",
+    "Race protection explicitly invalidates pending requests when a newer sequence-updated event arrives.",
+    "UI gate documents shared/local boundaries and loading, empty, error and success behavior.",
+    "Per user instruction, live dual-window acceptance remains a user-run check and is not claimed as automated evidence."
+  ],
+  "reviewer": "Codex pm-review",
+  "reviewedAt": "2026-07-27T05:00:00Z",
+  "recommendations": [],
+  "nextActions": []
+}

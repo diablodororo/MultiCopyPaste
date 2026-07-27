@@ -1,0 +1,108 @@
+{
+  "cardId": "MCP-011",
+  "status": "passed",
+  "startedAt": "2026-07-27T04:47:00Z",
+  "completedAt": "2026-07-27T04:59:53Z",
+  "commands": [
+    {
+      "phase": "baseline",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:47:00Z",
+      "completedAt": "2026-07-27T04:47:30Z"
+    },
+    {
+      "phase": "baseline",
+      "command": "npm run lint",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:47:00Z",
+      "completedAt": "2026-07-27T04:47:30Z"
+    },
+    {
+      "phase": "baseline",
+      "command": "cargo test",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:47:30Z",
+      "completedAt": "2026-07-27T04:48:00Z"
+    },
+    {
+      "phase": "baseline",
+      "command": "cargo check",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:47:00Z",
+      "completedAt": "2026-07-27T04:47:30Z"
+    },
+    {
+      "phase": "verify",
+      "command": "npm run build",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:55:00Z",
+      "completedAt": "2026-07-27T04:55:02Z"
+    },
+    {
+      "phase": "verify",
+      "command": "npm run lint",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:55:00Z",
+      "completedAt": "2026-07-27T04:55:02Z"
+    },
+    {
+      "phase": "verify",
+      "command": "cargo test",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:55:00Z",
+      "completedAt": "2026-07-27T04:55:02Z"
+    },
+    {
+      "phase": "verify",
+      "command": "cargo check",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:55:00Z",
+      "completedAt": "2026-07-27T04:55:02Z"
+    },
+    {
+      "phase": "verify",
+      "command": "npx tauri build --bundles app",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:56:00Z",
+      "completedAt": "2026-07-27T04:56:24Z"
+    },
+    {
+      "phase": "regression",
+      "command": "git diff --check",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:59:53Z",
+      "completedAt": "2026-07-27T04:59:53Z"
+    },
+    {
+      "phase": "regression",
+      "command": "rg sequence-updated and get_sequence_state call sites",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-07-27T04:59:53Z",
+      "completedAt": "2026-07-27T04:59:53Z"
+    }
+  ],
+  "manualEvidence": [
+    "release MultiCopyPaste.app built successfully and launched; accessibility tree showed the v0.0.10 main window and live queue state",
+    "QuickPanel applies both event payloads and authoritative get_sequence_state snapshots through the same applyState path",
+    "request id and event generation checks prevent an older reconciliation response from overwriting a newer event"
+  ],
+  "residualRisks": [
+    "依使用者指示，主視窗與選單列 NSPanel 的實機雙視窗驗收由使用者自行執行；本報告只宣告自動檢查、呼叫點回歸、bundle 與啟動通過",
+    "existing tauri-nspanel deprecated and unexpected cfg compiler warnings remain unchanged"
+  ],
+  "notRunReasons": [],
+  "recommendations": [],
+  "nextActions": []
+}

@@ -1,0 +1,90 @@
+{
+  "id": "MCP-011",
+  "type": "task",
+  "title": "修正快速設定面板佇列狀態不同步",
+  "status": "done",
+  "risk": "medium",
+  "dependsOn": [],
+  "artifactLinks": {
+    "context": ".agent-delivery/context/MCP-011.md",
+    "spec": ".agent-delivery/artifacts/MCP-011-spec.md",
+    "plan": ".agent-delivery/artifacts/MCP-011-plan.md",
+    "uiGate": ".agent-delivery/artifacts/MCP-011-ui-gate.json",
+    "verification": ".agent-delivery/artifacts/MCP-011-verification.json",
+    "regressionEvidence": ".agent-delivery/artifacts/MCP-011-regression.json",
+    "review": ".agent-delivery/artifacts/MCP-011-review.json"
+  },
+  "comments": [],
+  "history": [
+    {
+      "at": "2026-07-27T04:50:11.880Z",
+      "action": "created",
+      "actor": "cli"
+    },
+    {
+      "at": "2026-07-27T04:53:24.376Z",
+      "action": "updated",
+      "actor": "cli",
+      "fields": [
+        "artifactLinks"
+      ]
+    },
+    {
+      "at": "2026-07-27T04:53:33.681Z",
+      "action": "moved",
+      "actor": "cli",
+      "from": "backlog",
+      "to": "ready",
+      "warnings": []
+    },
+    {
+      "at": "2026-07-27T04:53:43.960Z",
+      "action": "updated",
+      "actor": "cli",
+      "fields": [
+        "branch",
+        "artifactLinks"
+      ]
+    },
+    {
+      "at": "2026-07-27T04:53:53.521Z",
+      "action": "moved",
+      "actor": "cli",
+      "from": "ready",
+      "to": "implementing",
+      "warnings": []
+    },
+    {
+      "at": "2026-07-27T05:01:32.400Z",
+      "action": "updated",
+      "actor": "cli",
+      "fields": [
+        "implementationSummary",
+        "ui",
+        "artifactLinks"
+      ]
+    },
+    {
+      "at": "2026-07-27T05:01:42.117Z",
+      "action": "moved",
+      "actor": "cli",
+      "from": "implementing",
+      "to": "verify",
+      "warnings": []
+    },
+    {
+      "at": "2026-07-27T05:01:49.890Z",
+      "action": "moved",
+      "actor": "cli",
+      "from": "verify",
+      "to": "done",
+      "warnings": []
+    }
+  ],
+  "revision": 7,
+  "branch": "fix/quick-panel-state-sync",
+  "implementationSummary": "快速設定面板保留 sequence-updated 即時訂閱，新增 focus、visibilitychange 與每 500ms 可見期間 reconciliation；以 request id 與 event generation 阻止舊快照覆寫新事件。同步更新產品規格與 TASKS，未改動 Rust AppState、剪貼資料、貼上流程、快捷鍵或 NSPanel 行為。",
+  "ui": {
+    "required": true
+  }
+}

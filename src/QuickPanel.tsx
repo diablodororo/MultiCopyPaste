@@ -1,8 +1,15 @@
-import { useState, useEffect, type ReactElement } from 'react';
+import { useState, useEffect, useRef, type ReactElement } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { SlidersHorizontal, AppWindow, ClipboardList, Power, Pin } from 'lucide-react';
+import {
+  SlidersHorizontal,
+  AppWindow,
+  ClipboardList,
+  Power,
+  Pin,
+  Trash2
+} from 'lucide-react';
 import { type Language, translations } from './locales';
 import { SettingSlider } from './components/SettingSlider';
 
@@ -21,6 +28,7 @@ interface QuickPanelState {
 // Slider position 11 (far right) maps to repeat_count 0 = infinite,
 // so dragging right always means "repeat more".
 const INFINITE_SLIDER_POSITION = 11;
+const STATE_RECONCILIATION_INTERVAL_MS = 500;
 
 const readLang = (): Language =>
   localStorage.getItem('app_lang') === 'en' ? 'en' : 'zh';
@@ -32,6 +40,8 @@ export default function QuickPanel(): ReactElement {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [items, setItems] = useState<QuickPanelItem[]>([]);
   const [pinned, setPinned] = useState<boolean>(false);
+  const latestRequestIdRef = useRef<number>(0);
+  const eventGenerationRef = useRef<number>(0);
 
   const t = translations[lang];
 
@@ -43,17 +53,60 @@ export default function QuickPanel(): ReactElement {
   };
 
   useEffect(() => {
-    invoke<QuickPanelState>('get_sequence_state').then(applyState).catch(console.error);
+    let disposed = false;
+
+    const refreshState = async (): Promise<void> => {
+      const requestId = ++latestRequestIdRef.current;
+      const eventGeneration = eventGenerationRef.current;
+
+      try {
+        const state = await invoke<QuickPanelState>('get_sequence_state');
+        if (
+          !disposed &&
+          requestId === latestRequestIdRef.current &&
+          eventGeneration === eventGenerationRef.current
+        ) {
+          applyState(state);
+        }
+      } catch (error) {
+        if (!disposed) {
+          console.error('Failed to reconcile quick panel state:', error);
+        }
+      }
+    };
 
     const unlistenPromise = listen<QuickPanelState>('sequence-updated', (event) => {
+      eventGenerationRef.current += 1;
+      latestRequestIdRef.current += 1;
       applyState(event.payload);
     });
+    unlistenPromise
+      .then(() => refreshState())
+      .catch((error) => console.error('Failed to subscribe to sequence updates:', error));
 
     // The main window may switch the UI language while this panel is hidden;
     // re-read it whenever the panel is shown (regains focus) or storage changes.
+    // A non-activating NSPanel does not reliably regain focus, so reconcile
+    // against the authoritative Rust state while the WebView is visible too.
     const syncLang = (): void => setLang(readLang());
-    window.addEventListener('focus', syncLang);
+    const syncOnFocus = (): void => {
+      syncLang();
+      void refreshState();
+    };
+    const syncOnVisibilityChange = (): void => {
+      if (document.visibilityState === 'visible') {
+        void refreshState();
+      }
+    };
+    const reconciliationTimer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void refreshState();
+      }
+    }, STATE_RECONCILIATION_INTERVAL_MS);
+
+    window.addEventListener('focus', syncOnFocus);
     window.addEventListener('storage', syncLang);
+    document.addEventListener('visibilitychange', syncOnVisibilityChange);
 
     const onKeyDown = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') void getCurrentWebviewWindow().hide();
@@ -61,9 +114,12 @@ export default function QuickPanel(): ReactElement {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      disposed = true;
+      window.clearInterval(reconciliationTimer);
       unlistenPromise.then((unlisten) => unlisten());
-      window.removeEventListener('focus', syncLang);
+      window.removeEventListener('focus', syncOnFocus);
       window.removeEventListener('storage', syncLang);
+      document.removeEventListener('visibilitychange', syncOnVisibilityChange);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, []);
@@ -83,6 +139,12 @@ export default function QuickPanel(): ReactElement {
     invoke<QuickPanelState>('set_sequence_index', { index })
       .then(applyState)
       .catch(console.error);
+  };
+
+  const handleClear = (): void => {
+    invoke<QuickPanelState>('clear_sequence')
+      .then(applyState)
+      .catch((error) => console.error('Failed to clear sequence:', error));
   };
 
   const openMainWindow = (): void => {
@@ -146,8 +208,20 @@ export default function QuickPanel(): ReactElement {
       </div>
 
       <div className="quick-queue">
-        <div className="quick-queue-title">
-          {t.queueTitle} ({items.length}/{targetLength})
+        <div className="quick-queue-heading">
+          <div className="quick-queue-title">
+            {t.queueTitle} ({items.length}/{targetLength})
+          </div>
+          <button
+            className="quick-clear"
+            onClick={handleClear}
+            disabled={items.length === 0}
+            title={t.clearAll}
+            aria-label={t.clearAll}
+          >
+            <Trash2 size={12} />
+            <span>{t.clearAll}</span>
+          </button>
         </div>
         {items.length === 0 ? (
           <div className="quick-queue-empty">
