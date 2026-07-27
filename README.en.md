@@ -95,10 +95,10 @@ npx tauri dev
 The macOS Accessibility grant is tied to the app's code signature; ad-hoc signatures change on every rebuild and silently revoke it. Signing with a fixed local development certificate keeps the grant valid across rebuilds:
 
 ```bash
-APPLE_SIGNING_IDENTITY="<your local cert name>" ./scripts/macos-dev-install.sh
+./scripts/macos-dev-install.sh
 ```
 
-The script builds, signs with the stable identity, installs to `/Applications`, and relaunches.
+The script defaults to the dedicated `MultiCopyPaste Local Development 2026` local code-signing certificate, so it does not share or affect another app's signing identity or Accessibility grant. It builds, signs, installs to `/Applications`, and relaunches.
 
 ### Build Distribution Installer (.app / .dmg / .exe / .msi)
 ```bash

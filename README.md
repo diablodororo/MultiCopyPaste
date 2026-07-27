@@ -100,10 +100,10 @@ npm run build && npx tauri build
 macOS 的「輔助使用」授權綁定 App 簽章，ad-hoc 簽章每次重建都會改變並讓授權失效。使用固定的本機開發憑證簽章即可讓授權跨重建持續有效：
 
 ```bash
-APPLE_SIGNING_IDENTITY="<你的本機憑證名稱>" ./scripts/macos-dev-install.sh
+./scripts/macos-dev-install.sh
 ```
 
-腳本會自動建置、以固定憑證簽章、部署至 `/Applications` 並重新啟動。
+腳本預設使用獨立的 `MultiCopyPaste Local Development 2026` 本機程式碼簽署憑證，不會共用或影響其他 App 的簽章與輔助使用授權。它會自動建置、簽章、部署至 `/Applications` 並重新啟動。
 
 ---
 

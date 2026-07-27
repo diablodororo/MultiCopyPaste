@@ -63,7 +63,7 @@
 - [x] **📌 釘選按鈕**：popover 標題列新增釘選開關，啟用後面板常駐最上層、點擊外部與失焦不再自動收起。
 - [x] **快速面板狀態一致性修正**：快速面板保留 `sequence-updated` 即時事件，並在首次載入、重新顯示及可見期間向 Rust `AppState` 校正；以事件世代與請求序號防止舊快照覆寫新狀態，確保自動清空或主視窗清空後不殘留可貼上項目。
 - [x] **快速面板清空功能**：佇列標題列新增「清空」按鈕，直接共用 `clear_sequence` 完整清除佇列與歷史；空佇列時停用，並保留中英文、鍵盤焦點與無障礙標籤。
-- [x] **開發期固定簽章流程**：新增 `scripts/macos-dev-install.sh`——以固定本機開發憑證簽章並部署至 `/Applications`，「輔助使用」授權跨重建持續有效，終結每次重建都要重新授權的循環。
+- [x] **開發期固定簽章流程**：新增 `scripts/macos-dev-install.sh`——預設使用獨立的 `MultiCopyPaste Local Development 2026` 本機開發憑證簽章並部署至 `/Applications`，不共用 sideBot 或其他 App 的簽章身分；「輔助使用」授權可跨重建持續有效，終結每次重建都要重新授權的循環。
 - [x] **Windows 維持原行為**：非 macOS 平台沿用一般視窗 + 失焦隱藏（`tauri-nspanel` 為 macOS 專屬依賴，以 cfg 隔離）。
 
 ---

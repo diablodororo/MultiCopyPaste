@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-IDENTITY="${APPLE_SIGNING_IDENTITY:-sideBot Local Development 2026}"
+IDENTITY="${APPLE_SIGNING_IDENTITY:-MultiCopyPaste Local Development 2026}"
 APP=src-tauri/target/release/bundle/macos/MultiCopyPaste.app
 
 npx tauri build --bundles app
